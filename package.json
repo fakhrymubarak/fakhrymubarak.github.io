@@ -76,6 +76,7 @@
     "vite-plugin-compression": "^0.5.1"
   },
   "overrides": {
+    "@grpc/grpc-js": "^1.14.7",
     "tmp": "0.2.5"
   }
 }
