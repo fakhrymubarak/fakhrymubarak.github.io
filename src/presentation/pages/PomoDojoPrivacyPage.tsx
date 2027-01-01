@@ -1,5 +1,6 @@
 import React from 'react';
 import SEO from '../components/SEO';
+import { SITE_URL } from '@/shared/env';
 
 const htmlContent = `<div class="pomo-legal">
 <h1>PomoDojo - Pomodoro Timer Privacy Policy</h1>
@@ -144,7 +145,7 @@ const PomoDojoPrivacyPage: React.FC = () => {
       <SEO
         title="Privacy Policy - PomoDojo"
         description="Privacy policy for the PomoDojo - Pomodoro Timer application."
-        url="https://fakhrymubarak.github.io/pomodojo/privacy"
+        url={`${SITE_URL}/pomodojo/privacy`}
       />
       <div
         className="pomo-legal"

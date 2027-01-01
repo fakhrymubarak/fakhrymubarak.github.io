@@ -46,7 +46,7 @@ A modern, responsive portfolio website built with **React JS** showcasing Fakhry
 - **Description:** A modern, responsive portfolio website built with React JS showcasing Fakhry Mubarak's professional experience, projects, and skills as an Mobile Apps Developer.
 - **Version:** 2.0.0
 - **Last Updated:** 2025-09-27
-- **Live Demo:** [Portfolio Website](https://fakhrymubarak.github.io)
+- **Live Demo:** [Portfolio Website](https://fakhry.web.id)
 
 ---
 
@@ -194,7 +194,7 @@ This project is configured for GitHub Pages deployment with the correct base pat
 1. **Automatic**: The project uses GitHub Actions for CI/CD deployment
 2. **Manual**: Use the provided deployment script:
    ```bash
-   ./deploy.sh
+   ./deploy.sh fakhry.web.id
    ```
 
 #### Troubleshooting

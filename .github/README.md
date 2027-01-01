@@ -66,8 +66,8 @@ Jobs:
 
 The deployed site uses:
 
-- `vars.SITE_URL`, falling back to `https://fakhrymubarak.my.id`.
-- `vars.CUSTOM_DOMAIN`, falling back to `fakhrymubarak.github.io`.
+- `vars.SITE_URL`, falling back to `https://fakhry.web.id`.
+- `vars.CUSTOM_DOMAIN`, falling back to `fakhry.web.id`.
 
 ### Manual Rollback
 

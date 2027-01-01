@@ -29,7 +29,7 @@ Senior Software Engineer at Transjakarta, building large-scale systems for milli
 </p>
 
 ### Reach me on
-- <a href="https://fakhrymubarak.github.io">Portfolio</a>
+- <a href="https://fakhry.web.id">Portfolio</a>
 - <a href="https://linkedin.com/in/fakhrymubarak/">LinkedIn</a>
 - fakhrymubarak@gmail.com
 - <a href="https://drive.google.com/file/d/1LFIuiSSoWhdtBmMSRTr3hnLYXM5MgjkX/view">Resume</a>
