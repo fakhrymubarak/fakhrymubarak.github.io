@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://fakhrymubarak.github.io/sitemap.xml
+Sitemap: https://fakhry.web.id/sitemap.xml
 
 # Crawl-delay
 Crawl-delay: 1

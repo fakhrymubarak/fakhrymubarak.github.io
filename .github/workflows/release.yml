@@ -25,7 +25,7 @@ env:
   VITE_FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
   VITE_FIREBASE_MEASUREMENT_ID: ${{ secrets.FIREBASE_MEASUREMENT_ID }}
   VITE_APP_VERSION: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.rollback_version || github.ref_name }}
-  VITE_SITE_URL: ${{ vars.SITE_URL || 'https://fakhrymubarak.my.id' }}
+  VITE_SITE_URL: ${{ vars.SITE_URL || 'https://fakhry.web.id' }}
   VITE_MEDIUM_API_URL: ${{ vars.MEDIUM_API_URL || 'https://medium-api.fakhrymubarak.my.id' }}
 
 jobs:
@@ -90,7 +90,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
-          cname: ${{ vars.CUSTOM_DOMAIN || 'fakhrymubarak.github.io' }}
+          cname: ${{ vars.CUSTOM_DOMAIN || 'fakhry.web.id' }}
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
@@ -146,7 +146,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
-          cname: ${{ vars.CUSTOM_DOMAIN || 'fakhrymubarak.github.io' }}
+          cname: ${{ vars.CUSTOM_DOMAIN || 'fakhry.web.id' }}
 
       - name: Create rollback notification
         uses: softprops/action-gh-release@v1
