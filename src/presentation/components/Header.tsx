@@ -9,6 +9,7 @@ import { Moon, Sun, Menu, X } from 'lucide-react';
 import avatarImage from '../../assets/images/avatars/img_avatar.webp';
 import { useAnalytics } from '@/presentation';
 import { accessibilityUtils } from '@/presentation';
+import { scrollToElement } from '../utils/scrollToElement';
 
 const SECTION_IDS = ['home', 'projects', 'experience', 'articles', 'contact'];
 
@@ -63,7 +64,7 @@ const Header: React.FC = () => {
   const scrollToSection = (href: string, navKey: string, navName: string) => {
     const element = document.querySelector(href);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      scrollToElement(element);
       accessibilityUtils.announce(`Navigated to ${navName} section`);
     }
     trackButtonClick(`nav_${navKey}`, 'header');
