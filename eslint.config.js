@@ -31,6 +31,7 @@ export default [
         HTMLImageElement: 'readonly',
         IntersectionObserver: 'readonly',
         MutationObserver: 'readonly',
+        ResizeObserver: 'readonly',
         PerformanceObserver: 'readonly',
         PerformanceNavigationTiming: 'readonly',
         ServiceWorkerRegistration: 'readonly',

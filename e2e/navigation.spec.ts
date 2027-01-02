@@ -1,6 +1,17 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 
 const SECTIONS = ['Projects', 'Experience', 'Articles', 'Contact'];
+
+const ARTICLES = Array.from({ length: 5 }, (_, index) => ({
+  id: `article-${index}`,
+  title: `Test article ${index}`,
+  description: 'Test description',
+  url: 'https://example.com',
+  publishedDate: '2026-01-01T00:00:00Z',
+  readTime: '5 min read',
+  tags: ['test'],
+  contentSnippet: 'Test snippet',
+}));
 
 const menuButton = (page: Page) =>
   page.getByRole('button', { name: /toggle mobile menu/i });
@@ -17,8 +28,21 @@ const openNav = async (page: Page, isMobile: boolean) => {
   return mobileNav(page);
 };
 
+const distanceFromTop = (section: Locator) =>
+  section.evaluate(element => Math.abs(element.getBoundingClientRect().top));
+
 test.describe('Navigation', () => {
+  let sendArticles: () => void;
+
   test.beforeEach(async ({ page }) => {
+    // Articles wait for `sendArticles`, so a test can load them after a click,
+    // when they push the sections below them down.
+    const articlesSent = new Promise<void>(resolve => (sendArticles = resolve));
+    await page.route('**/api/medium', async route => {
+      await articlesSent;
+      await route.fulfill({ json: { articles: ARTICLES } });
+    });
+
     // The site defaults to Indonesian; these specs use the English labels.
     await page.addInitScript(() => localStorage.setItem('language', 'en'));
     await page.goto('/');
@@ -42,22 +66,15 @@ test.describe('Navigation', () => {
       page,
       isMobile,
     }) => {
-      // The sections above use fixed-size `content-visibility` placeholders
-      // that grow while scrolling, so the first click stops short of these.
-      test.fixme(
-        name === 'Articles' ||
-          name === 'Contact' ||
-          (name === 'Experience' && isMobile),
-        'Navigation stops short of the section'
-      );
-
       const section = page.locator(`#${name.toLowerCase()}`);
       await expect(section).not.toBeInViewport();
 
       const nav = await openNav(page, isMobile);
       await nav.getByRole('button', { name }).click();
+      sendArticles();
 
-      await expect(section).toBeInViewport();
+      await expect(page.getByText(ARTICLES[0].title)).toBeAttached();
+      await expect.poll(() => distanceFromTop(section)).toBeLessThanOrEqual(1);
     });
   }
 
