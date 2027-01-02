@@ -32,6 +32,10 @@ const distanceFromTop = (section: Locator) =>
   section.evaluate(element => Math.abs(element.getBoundingClientRect().top));
 
 test.describe('Navigation', () => {
+  // After a local build the dev server also serves the service worker, which
+  // bypasses `page.route` and reloads the page on a first visit.
+  test.use({ serviceWorkers: 'block' });
+
   let sendArticles: () => void;
 
   test.beforeEach(async ({ page }) => {
